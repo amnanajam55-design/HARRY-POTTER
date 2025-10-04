@@ -1,0 +1,229 @@
+<html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Harry Potter Stories</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background-color: #1a1a2e;
+      color: #f9d342;
+      font-family: 'Cinzel Decorative', cursive;
+      margin: 0;
+      padding: 20px;
+    }
+.navbar {
+      background-color: rgba(20, 20, 40, 0.85);
+      padding: 15px 30px;
+      display: flex;
+      justify-content: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.6);
+    }
+
+    .navbar ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: 40px;
+    }
+
+    .navbar ul li {
+      display: inline;
+    }
+
+    .navbar ul li a {
+      text-decoration: none;
+      color: #f9d342;
+      font-size: 20px;
+      letter-spacing: 1px;
+      padding: 8px 12px;
+      transition: 0.3s ease;
+      position: relative;
+    }
+
+    .navbar ul li a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -5px;
+      width: 0%;
+      height: 2px;
+      background-color: #f9d342;
+      transition: 0.3s ease;
+    }
+
+    .navbar ul li a:hover {
+      color: #fff;
+    }
+
+    .navbar ul li a:hover::after {
+      width: 100%;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 40px;
+      text-shadow: 2px 2px 5px black;
+    }
+    .movie-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+    .movie-card {
+      background-color: rgba(0,0,0,0.6);
+      border: 2px solid #f9d342;
+      border-radius: 10px;
+      padding: 15px;
+      text-align: center;
+      box-shadow: 0 0 15px #000;
+      transition: transform 0.3s;
+    }
+    .movie-card:hover {
+      transform: scale(1.03);
+    }
+    .movie-card img {
+      width: 100%;
+      border-radius: 10px;
+      height: 350px;
+      object-fit: cover;
+    }
+    .summary {
+      margin-top: 10px;
+      display: none;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .show-btn {
+      margin-top: 10px;
+      background-color: #f9d342;
+      color: #1a1a2e;
+      border: none;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: bold;
+      border-radius: 5px;
+      transition: background-color 0.3s;
+    }
+    .show-btn:hover {
+      background-color: #fff176;
+    }
+  </style>
+</head>
+<body>
+<nav class="navbar">
+  <ul>
+    <li><a href="home.html">HOME</a></li>
+    <li><a href="stories.html">STORIES</a></li>
+    <li><a href="characters.html">CHARACTERS</a></li>
+    <li><a href="magical creatures.html">MAGICAL CREATURES</a></li>
+  </ul>
+</nav>
+
+  <h1>Harry Potter Movie Stories</h1>
+
+  <div class="movie-grid">
+
+    <!-- Movie 1 -->
+    <div class="movie-card">
+      <img src="hp1.jpg" alt="Philosopher's Stone">
+      <h3>Philosopher's Stone (2001)</h3>
+      <button class="show-btn" onclick="toggleSummary(this)">Show Summary</button>
+      <div class="summary">
+        <p>Harry discovers he is a wizard and begins attending Hogwarts School of Witchcraft and Wizardry. Along with Ron and Hermione, he learns the truth about the Sorcerer's Stone and faces Lord Voldemort for the first time.</p>
+      </div>
+    </div>
+
+    <!-- Movie 2 -->
+    <div class="movie-card">
+      <img src="hp2.jpg" alt="Chamber of Secrets">
+      <h3>Chamber of Secrets (2002)</h3>
+      <button class="show-btn" onclick="toggleSummary(this)">Show Summary</button>
+      <div class="summary">
+        <p>Strange events threaten the students of Hogwarts as Harry hears voices and people are found petrified. He and his friends uncover the mystery of the Chamber of Secrets and confront a deadly creature within.</p>
+      </div>
+    </div>
+
+    <!-- Movie 3 -->
+    <div class="movie-card">
+      <img src="hp3.jpg" alt="Prisoner of Askaban">
+      <h3>Prisoner of Azkaban (2004)</h3>
+      <button class="show-btn" onclick="toggleSummary(this)">Show Summary</button>
+      <div class="summary">
+        <p>Harry learns that the escaped prisoner Sirius Black is after him. With the help of new allies and powerful spells, he uncovers hidden truths about his parents’ past and the betrayal that led to their deaths.</p>
+      </div>
+    </div>
+
+    <!-- Movie 4 -->
+    <div class="movie-card">
+      <img src="hp4.jpg" alt="Goblet of Fire">
+      <h3>Goblet of Fire (2005)</h3>
+      <button class="show-btn" onclick="toggleSummary(this)">Show Summary</button>
+      <div class="summary">
+        <p>Harry is unwillingly entered into the dangerous Triwizard Tournament. As he competes in deadly tasks, he finds himself at the center of a dark plot to resurrect Voldemort, who returns to full power.</p>
+      </div>
+    </div>
+
+    <!-- Movie 5 -->
+    <div class="movie-card">
+      <img src="hp5.jpg" alt="Order of the Pheonix">
+      <h3>Order of the Phoenix (2007)</h3>
+      <button class="show-btn" onclick="toggleSummary(this)">Show Summary</button>
+      <div class="summary">
+        <p>The Ministry refuses to believe Voldemort has returned. Harry forms Dumbledore’s Army to train students in defense. Together, they face dark forces and a heartbreaking loss at the Department of Mysteries.</p>
+      </div>
+    </div>
+
+    <!-- Movie 6 -->
+    <div class="movie-card">
+      <img src="hp6.jpg" alt="Half-Blood Prince">
+      <h3>Half-Blood Prince (2009)</h3>
+      <button class="show-btn" onclick="toggleSummary(this)">Show Summary</button>
+      <div class="summary">
+        <p>As Voldemort’s power grows, Harry learns more about his past and discovers a potions book belonging to the mysterious "Half‑Blood Prince." Dumbledore and Harry work to uncover the secrets to destroy Voldemort.</p>
+      </div>
+    </div>
+
+    <!-- Movie 7 -->
+    <div class="movie-card">
+      <img src="hp7.jpg" alt="Deathly Hallows Part 1">
+      <h3>Deathly Hallows – Part 1 (2010)</h3>
+      <button class="show-btn" onclick="toggleSummary(this)">Show Summary</button>
+      <div class="summary">
+        <p>Harry, Ron, and Hermione leave Hogwarts to destroy Voldemort’s Horcruxes. On the run from Death Eaters, they uncover secrets about Dumbledore and learn about the legendary Deathly Hallows.</p>
+      </div>
+    </div>
+
+    <!-- Movie 8 -->
+    <div class="movie-card">
+      <img src="hp8.jpg" alt="Deathly Hallows Part 2">
+      <h3>Deathly Hallows – Part 2 (2011)</h3>
+      <button class="show-btn" onclick="toggleSummary(this)">Show Summary</button>
+      <div class="summary">
+        <p>The final battle begins at Hogwarts. As Harry confronts Voldemort in a dramatic showdown, sacrifices are made and the fate of the wizarding world is decided once and for all.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function toggleSummary(button) {
+      const summary = button.nextElementSibling;
+      if (summary.style.display === "block") {
+        summary.style.display = "none";
+        button.textContent = "Show Summary";
+      } else {
+        summary.style.display = "block";
+        button.textContent = "Hide Summary";
+      }
+    }
+  </script>
+
+</body>
+</html>

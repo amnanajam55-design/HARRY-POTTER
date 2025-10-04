@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Magical Creatures</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: url('darkblue.jpg') no-repeat center center fixed;
+      background-size: cover;
+      font-family: 'Cinzel Decorative', cursive;
+      color: #f9d342;
+    }
+
+    .navbar {
+      background-color: rgba(20, 20, 40, 0.85);
+      padding: 15px 30px;
+      display: flex;
+      justify-content: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.6);
+    }
+
+    .navbar ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: 40px;
+    }
+
+    .navbar ul li a {
+      text-decoration: none;
+      color: #f9d342;
+      font-size: 20px;
+      letter-spacing: 1px;
+      padding: 8px 12px;
+      transition: 0.3s ease;
+      position: relative;
+    }
+
+    .navbar ul li a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -5px;
+      width: 0%;
+      height: 2px;
+      background-color: #f9d342;
+      transition: 0.3s ease;
+    }
+
+    .navbar ul li a:hover {
+      color: #fff;
+    }
+
+    .navbar ul li a:hover::after {
+      width: 100%;
+    }
+
+    h1 {
+      text-align: center;
+      margin-top: 60px;
+      font-size: 42px;
+      text-shadow: 2px 2px 10px black;
+    }
+
+    .section {
+      background-color: rgba(10, 20, 60, 0.6);
+      padding: 40px 20px;
+      margin: 40px auto;
+      border-radius: 20px;
+      width: 90%;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .characters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 30px;
+      justify-items: center;
+    }
+
+    .character-card {
+      background-color: rgba(20, 20, 40, 0.7);
+      border: 2px solid #f9d342;
+      border-radius: 15px;
+      text-align: center;
+      padding: 10px;
+      width: 180px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .character-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px #f9d342;
+    }
+
+    .character-card img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    /* Modal styles */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 200;
+      padding-top: 100px;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.8);
+    }
+
+    .modal-content {
+      background-color: rgba(20, 20, 40, 0.95);
+      margin: auto;
+      padding: 20px;
+      border: 2px solid #f9d342;
+      width: 60%;
+      color: #f9d342;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .close {
+      color: #f9d342;
+      float: right;
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .close:hover {
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <ul>
+      <li><a href="home.html">HOME</a></li>
+      <li><a href="stories.html">STORIES</a></li>
+      <li><a href="characters.html">CHARACTERS</a></li>
+      <li><a href="magical creatures.html">MAGICAL CREATURES</a></li>
+    </ul>
+  </nav>
+
+  <h1>Magical Creatures of the Wizarding World</h1>
+
+  <div class="section">
+    <div class="characters-grid">
+
+      <div class="character-card" onclick="openModal('hippogriff')">
+        <img src="hippogriff.jpg" alt="Hippogriff">
+        <h3>Hippogriff</h3>
+      </div>
+
+      <div class="character-card" onclick="openModal('thestral')">
+        <img src="thestral.jpg" alt="Thestral">
+        <h3>Thestral</h3>
+      </div>
+
+      <div class="character-card" onclick="openModal('phoenix')">
+        <img src="phoenix.jpg" alt="Phoenix">
+        <h3>Phoenix</h3>
+      </div>
+
+      <div class="character-card" onclick="openModal('dragon')">
+        <img src="dragon.jpg" alt="Dragon">
+        <h3>Dragon</h3>
+      </div>
+
+      <div class="character-card" onclick="openModal('acromantula')">
+        <img src="acromantula.jpg" alt="Acromantula">
+        <h3>Acromantula</h3>
+      </div>
+
+      <div class="character-card" onclick="openModal('basilisk')">
+        <img src="basilisk.jpg" alt="Basilisk">
+        <h3>Basilisk</h3>
+      </div>
+
+      <div class="character-card" onclick="openModal('centaur')">
+        <img src="centaur.jpg" alt="Centaur">
+        <h3>Centaur</h3>
+      </div>
+
+      <div class="character-card" onclick="openModal('sortinghat')">
+        <img src="sortinghat.jpg" alt="Sorting Hat">
+        <h3>Sorting Hat</h3>
+      </div>
+
+      <div class="character-card" onclick="openModal('dementor')">
+        <img src="dementor.jpg" alt="Dementor">
+        <h3>Dementor</h3>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Modals -->
+  <div id="hippogriff" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('hippogriff')">&times;</span><h2>Hippogriff</h2><p>A majestic creature with the front half of an eagle and the hindquarters of a horse. Proud and noble; must be approached with respect.</p></div></div>
+
+  <div id="thestral" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('thestral')">&times;</span><h2>Thestral</h2><p>Winged skeletal horses visible only to those who have witnessed death. Gentle and intelligent creatures.</p></div></div>
+
+  <div id="phoenix" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('phoenix')">&times;</span><h2>Phoenix</h2><p>Magical bird that bursts into flames upon death and is reborn from its ashes. Their tears have healing powers.</p></div></div>
+
+  <div id="dragon" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('dragon')">&times;</span><h2>Dragon</h2><p>Powerful, fire-breathing reptiles. Many breeds exist, including Hungarian Horntail and Welsh Green.</p></div></div>
+
+  <div id="acromantula" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('acromantula')">&times;</span><h2>Acromantula</h2><p>Giant spiders capable of human speech. Dangerous and native to the jungles of Southeast Asia.</p></div></div>
+
+  <div id="basilisk" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('basilisk')">&times;</span><h2>Basilisk</h2><p>Serpentine creature bred by Dark Wizards. Its gaze is deadly and venom extremely powerful.</p></div></div>
+
+  <div id="centaur" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('centaur')">&times;</span><h2>Centaur</h2><p>Half-human, half-horse beings who live in the Forbidden Forest. Wise and skilled in divination and astronomy.</p></div></div>
+
+ <div id="sortinghat" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('sortinghat')">&times;</span><h2>Sorting Hat</h2><p>An ancient magical hat created by the founders of Hogwarts. It sorts students into one of the four Houses —Gryffindor, Hufflepuff, Ravenclaw, or Slytherin — based on their qualities and choices.</p></div></div>
+
+  <div id="dementor" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('dementor')">&times;</span><h2>Dementor</h2><p>Dark, soul-sucking creatures that guard Azkaban. Feed on happiness and can perform the Dementor’s Kiss.</p></div></div>
+
+  <script>
+    function openModal(id) {
+      document.getElementById(id).style.display = 'block';
+    }
+    function closeModal(id) {
+      document.getElementById(id).style.display = 'none';
+    }
+    window.onclick = function(event) {
+      const modals = document.querySelectorAll('.modal');
+      modals.forEach(modal => {
+        if (event.target == modal) modal.style.display = "none";
+      });
+    }
+  </script>
+
+</body>
+</html>
